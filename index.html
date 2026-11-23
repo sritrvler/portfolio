@@ -3,12 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Srinath S, Product Manager and AI Builder. 5+ years building B2B SaaS and AI products.">
-  <title>Srinath S | Product Manager & AI Builder</title>
+  <title>Srinath S, Product Manager</title>
+  <meta name="description" content="Srinath S is a product manager with 4+ years in software product management and hands-on fintech experience: payouts, banking partnerships, reconciliation and settlement.">
+  <meta property="og:title" content="Srinath S, Product Manager">
+  <meta property="og:description" content="Product manager for fintech and platform products: payouts, reconciliation, permissions, master data and GenAI analytics.">
+  <meta property="og:url" content="https://srinath-pm.vercel.app">
+  <meta name="color-scheme" content="light dark">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400;1,9..144,600;1,9..144,700&family=Karla:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 
   <!-- Vercel Web Analytics -->
   <script>
@@ -17,1064 +21,481 @@
   <script defer src="/_vercel/insights/script.js"></script>
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg:        #09090a;
-      --surface:   #111113;
-      --surface-2: #18181b;
-      --surface-3: #222226;
-      --border:    rgba(240, 234, 214, 0.07);
-      --text:      #ede8d8;
-      --text-2:    #9a9080;
-      --text-3:    #6b6558;
-      --gold:      #c8922a;
-      --gold-2:    #e8b455;
-      --gold-dim:  rgba(200, 146, 42, 0.13);
-      --gold-glow: rgba(200, 146, 42, 0.07);
-      --green:     #4ade80;
+      --paper:  #f7f6f2;
+      --ink:    #1b1b19;
+      --ink-2:  #4a4a45;
+      --ink-3:  #696962;
+      --rule:   #dcdad2;
+      --accent: #1f5c4a;
 
-      --display: 'Fraunces', Georgia, serif;
-      --body:    'Karla', system-ui, sans-serif;
-      --mono:    'Fira Code', 'Courier New', monospace;
-
-      --max:  1120px;
-      --gutter: clamp(24px, 5vw, 80px);
+      --serif: 'Source Serif 4', Georgia, serif;
+      --sans:  'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --mono:  'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper:  #161615;
+        --ink:    #e8e6df;
+        --ink-2:  #b4b2aa;
+        --ink-3:  #85837b;
+        --rule:   #2e2e2b;
+        --accent: #7fbfa8;
+      }
     }
 
-    html { scroll-behavior: smooth; }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--body);
-      font-size: 16px;
-      line-height: 1.7;
-      overflow-x: hidden;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 16px/1.6 var(--sans);
+      font-feature-settings: "tnum" 1;
+      -webkit-font-smoothing: antialiased;
     }
+    a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { color: var(--accent); text-decoration-color: currentColor; }
+    h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
 
-    /* grain overlay */
-    body::after {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      opacity: 0.025;
-      pointer-events: none;
-      z-index: 9999;
-    }
-
-    /* ── Shared layout ── */
-    .wrap {
-      max-width: var(--max);
+    .page {
+      max-width: 880px;
       margin: 0 auto;
-      padding: 0 var(--gutter);
+      padding: 0 24px;
     }
 
-    /* ── Animations ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
+    /* ── Header ── */
+    header.top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 16px; flex-wrap: wrap;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14px;
     }
-    @keyframes spin-cw  { to { transform: translate(-50%,-50%) rotate(360deg);  } }
-    @keyframes spin-ccw { to { transform: translate(-50%,-50%) rotate(-360deg); } }
-    @keyframes pulse-glow {
-      0%,100% { opacity:.5; transform: translate(-50%,-50%) scale(1);    }
-      50%     { opacity:.8; transform: translate(-50%,-50%) scale(1.05); }
+    header.top .name { font-weight: 500; text-decoration: none; }
+    header.top nav { display: flex; gap: 22px; color: var(--ink-2); }
+    header.top nav a { text-decoration: none; padding: 8px; margin: -8px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 16px; top: 12px; background: var(--paper); padding: 6px 10px; z-index: 10; }
+
+    /* ── Intro ── */
+    .intro { padding: 72px 0 64px; }
+    .intro h1 {
+      font: 500 clamp(30px, 4.6vw, 42px)/1.18 var(--serif);
+      letter-spacing: -0.012em;
+      max-width: 22em;
+    }
+    .intro h1 span { color: var(--ink-3); }
+    .intro .lede {
+      margin-top: 24px;
+      max-width: 36em;
+      color: var(--ink-2);
+      font-size: 17px;
+    }
+    .intro .meta {
+      margin-top: 28px;
+      display: flex; flex-wrap: wrap; gap: 6px 22px;
+      font-size: 14px; color: var(--ink-3);
     }
 
-    /* ── NAV ── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      padding: 18px 0;
-      background: rgba(9,9,10,.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+    /* ── Sections: label rail + content ── */
+    section {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 32px;
+      padding: 48px 0;
+      border-top: 1px solid var(--rule);
     }
-    .nav-inner {
-      max-width: var(--max); margin: 0 auto;
-      padding: 0 var(--gutter);
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .nav-logo {
-      font-family: var(--display); font-style: italic; font-size: 22px;
-      color: var(--text); text-decoration: none;
-    }
-    .nav-logo em { color: var(--gold); font-style: normal; }
-    .nav-links { display: flex; gap: 36px; list-style: none; }
-    .nav-links a {
-      font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em;
-      color: var(--text-2); text-decoration: none;
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--gold); }
-
-    /* ── HERO ── */
-    #hero {
-      position: relative;
-      padding: clamp(80px, 12vh, 130px) 0 clamp(80px, 10vh, 120px);
-      overflow: hidden;
-    }
-    .hero-wrap {
-      max-width: var(--max); margin: 0 auto;
-      padding: 0 var(--gutter);
-      position: relative; z-index: 2;
-    }
-    .hero-eyebrow {
-      font-family: var(--mono); font-size: 11px;
-      letter-spacing: .2em; text-transform: uppercase;
-      color: var(--gold);
-      display: flex; align-items: center; gap: 12px;
-      margin-bottom: 28px;
-      opacity: 0; animation: fadeUp .7s ease .1s forwards;
-    }
-    .hero-eyebrow::before {
-      content: ''; display: inline-block;
-      width: 32px; height: 1px;
-      background: var(--gold);
-    }
-    .hero-name {
-      font-family: var(--display); font-style: italic;
-      font-weight: 400;
-      font-size: clamp(68px, 10.5vw, 124px);
-      line-height: .92; letter-spacing: -2.5px;
-      color: var(--text);
-      margin-bottom: 32px;
-      opacity: 0; animation: fadeUp .85s ease .2s forwards;
-    }
-    .hero-name .underline-name {
-      position: relative; display: inline-block;
-    }
-    .hero-name .underline-name::after {
-      content: '';
-      position: absolute; bottom: 2px; left: 0;
-      width: 100%; height: 3px;
-      background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
-    }
-    .hero-tagline {
-      font-size: clamp(16px, 2vw, 19px); font-weight: 300;
-      color: var(--text-2); line-height: 1.65;
-      max-width: 500px; margin-bottom: 44px;
-      opacity: 0; animation: fadeUp .85s ease .35s forwards;
-    }
-    .hero-tagline strong { color: var(--text); font-weight: 500; }
-    .hero-actions {
-      display: flex; gap: 14px; flex-wrap: wrap;
-      opacity: 0; animation: fadeUp .85s ease .5s forwards;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 13px 28px; border-radius: 2px;
-      font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em;
-      text-decoration: none; transition: all .25s; cursor: pointer; border: 1px solid;
-    }
-    .btn-primary {
-      background: var(--gold); color: var(--bg);
-      border-color: var(--gold);
-    }
-    .btn-primary:hover {
-      background: var(--gold-2); border-color: var(--gold-2);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(200,146,42,.35);
-    }
-    .btn-outline {
-      background: transparent; color: var(--text);
-      border-color: var(--border);
-    }
-    .btn-outline:hover {
-      border-color: rgba(200,146,42,.4);
-      color: var(--gold-2); transform: translateY(-2px);
+    section > h2 {
+      font: 400 12px/1.5 var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      padding-top: 5px;
     }
 
-    /* deco rings */
-    .hero-deco {
-      position: absolute;
-      right: clamp(24px, 8%, 140px);
-      top: 50%; transform: translateY(-50%);
-      width: clamp(240px, 34vw, 460px);
-      height: clamp(240px, 34vw, 460px);
-      pointer-events: none;
+    /* ── Headline figures ── */
+    .figures {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--ink);
     }
-    .r1,.r2,.r3 { position: absolute; border-radius: 50%; top: 50%; left: 50%; }
-    .r1 {
-      width: 100%; height: 100%;
-      border: 1px solid rgba(200,146,42,.14);
-      transform: translate(-50%,-50%);
-      animation: spin-cw 50s linear infinite;
+    .figures dt {
+      font: 500 30px/1 var(--serif);
+      letter-spacing: -0.01em;
     }
-    .r1::before,.r1::after {
-      content: ''; position: absolute;
-      width: 6px; height: 6px;
-      background: var(--gold); border-radius: 50%;
-    }
-    .r1::before { top: -3px; left: 50%; transform: translateX(-50%); }
-    .r1::after  { bottom: -3px; left: 50%; transform: translateX(-50%); }
-    .r2 {
-      width: 70%; height: 70%;
-      border: 1px solid rgba(200,146,42,.08);
-      transform: translate(-50%,-50%);
-      animation: spin-ccw 35s linear infinite;
-    }
-    .r3 {
-      width: 38%; height: 38%;
-      background: radial-gradient(circle, rgba(200,146,42,.12) 0%, transparent 70%);
-      transform: translate(-50%,-50%);
-      animation: pulse-glow 7s ease-in-out infinite;
+    .figures dd {
+      margin-top: 8px;
+      font-size: 14px; line-height: 1.45; color: var(--ink-2);
     }
 
-    /* ── METRICS STRIP ── */
-    #metrics {
-      padding: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    /* ── Case studies ── */
+    .case + .case { margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--rule); }
+    .case-tag {
+      font: 400 12.5px/1.5 var(--mono);
+      color: var(--accent);
+      margin-bottom: 6px;
     }
-    .metrics-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      background: var(--border); gap: 1px;
+    .case h3 {
+      font: 500 22px/1.3 var(--serif);
+      margin-bottom: 10px;
     }
-    .metric {
-      background: var(--surface); padding: 40px 28px;
-      text-align: center; transition: background .25s;
-    }
-    .metric:hover { background: var(--surface-2); }
-    .metric-val {
-      font-family: var(--display); font-style: italic;
-      font-weight: 300; font-size: clamp(36px, 4.5vw, 52px);
-      line-height: 1; letter-spacing: -1px;
-      color: var(--gold-2); margin-bottom: 10px;
-    }
-    .metric-label {
-      font-family: var(--mono); font-size: 10.5px;
-      letter-spacing: .1em; text-transform: uppercase;
-      color: var(--text-2); line-height: 1.5;
-    }
+    .case > p:not(.case-tag) { color: var(--ink-2); max-width: 38em; }
 
-    /* ── SECTION COMMON ── */
-    section { padding: clamp(80px, 11vw, 140px) 0; }
+    .flow {
+      margin-top: 24px;
+      counter-reset: step;
+      border-top: 1px solid var(--rule);
+      max-width: 38em;
+    }
+    .flow li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .flow li::before {
+      content: counter(step, decimal-leading-zero);
+      font: 400 13px/1.7 var(--mono);
+      color: var(--ink-3);
+    }
+    .flow strong { font-weight: 500; display: block; }
+    .flow span { color: var(--ink-2); font-size: 15px; }
 
-    .sec-label {
-      font-family: var(--mono); font-size: 11px;
-      letter-spacing: .2em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 16px;
-      display: flex; align-items: center; gap: 10px;
+    /* ── Experience ── */
+    .role + .role { margin-top: 28px; padding-top: 26px; border-top: 1px solid var(--rule); }
+    .role-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 4px 16px; flex-wrap: wrap;
     }
-    .sec-label::after {
-      content: ''; width: 40px; height: 1px;
-      background: var(--gold); opacity: .5;
-    }
-    .sec-title {
-      font-family: var(--display); font-style: italic;
-      font-weight: 400; font-size: clamp(34px, 5vw, 54px);
-      line-height: 1.1; letter-spacing: -1px;
-      color: var(--text); margin-bottom: 60px;
-    }
-    .divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border), transparent);
-    }
+    .role-head h3 { font: 500 20px/1.35 var(--serif); }
+    .role-head time { font: 400 13px/1.5 var(--mono); color: var(--ink-3); white-space: nowrap; }
+    .role .title { color: var(--ink-3); font-size: 14px; margin-top: 2px; }
+    .role .scope { color: var(--ink-2); margin-top: 10px; max-width: 40em; }
 
-    /* ── ABOUT ── */
-    .about-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: clamp(48px, 8vw, 96px); align-items: start;
-    }
-    .about-text p {
-      font-size: 16.5px; font-weight: 300;
-      color: var(--text-2); line-height: 1.85;
-      margin-bottom: 20px;
-    }
-    .about-text p:last-child { margin-bottom: 0; }
-    .about-text strong { color: var(--text); font-weight: 500; }
 
-    .bring-label {
-      font-family: var(--mono); font-size: 11px;
-      letter-spacing: .15em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 20px;
-    }
-    .bring-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .bring-list li {
-      padding: 18px 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--gold);
-      font-size: 14px; line-height: 1.55;
-      color: var(--text-2); transition: all .25s;
-    }
-    .bring-list li:hover {
-      background: var(--surface-2); color: var(--text);
-      transform: translateX(4px);
-    }
-    .bring-list li strong {
-      display: block; color: var(--text);
-      font-family: var(--mono); font-size: 12px;
-      font-weight: 500; letter-spacing: .04em; margin-bottom: 4px;
-    }
+    /* ── Projects ── */
+    .projects-note { color: var(--ink-2); max-width: 38em; margin-bottom: 28px; }
+    .project { padding: 20px 0; border-top: 1px solid var(--rule); }
+    .project:last-child { border-bottom: 1px solid var(--rule); }
+    .project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+    .project h3 { font: 500 18px/1.4 var(--serif); }
+    .project time { font: 400 13px/1.5 var(--mono); color: var(--ink-3); }
+    .project p { color: var(--ink-2); margin-top: 6px; max-width: 40em; }
+    .project .stack { font: 400 12.5px/1.6 var(--mono); color: var(--ink-3); margin-top: 8px; }
 
-    /* ── PROJECTS ── */
-    .projects-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 20px;
+    /* ── Skills / education ── */
+    dl.rows > div {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 16px;
+      padding: 12px 0;
+      border-top: 1px solid var(--rule);
     }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 32px; position: relative; overflow: hidden;
-      transition: all .3s; text-decoration: none;
-      display: block; color: inherit;
-    }
-    .card::before {
-      content: ''; position: absolute;
-      top: 0; left: 0; width: 3px; height: 0;
-      background: var(--gold); transition: height .35s;
-    }
-    .card:hover {
-      border-color: rgba(200,146,42,.22);
-      background: var(--surface-2);
-      transform: translateY(-5px);
-      box-shadow: 0 24px 64px rgba(0,0,0,.45);
-    }
-    .card:hover::before { height: 100%; }
+    dl.rows > div:first-child { border-top: 0; padding-top: 0; }
+    dl.rows dt { font-size: 14px; font-weight: 500; }
+    dl.rows dd { color: var(--ink-2); font-size: 15px; }
 
-    .card.wide { grid-column: span 2; }
-    .card.featured-layout {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 36px; align-items: center;
-    }
-    .card-tags {
-      display: flex; gap: 8px; flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-    .tag {
-      font-family: var(--mono); font-size: 10px;
-      letter-spacing: .08em; text-transform: uppercase;
-      padding: 4px 10px;
-      border: 1px solid var(--border); color: var(--text-2);
-    }
-    .tag.live {
-      border-color: rgba(74,222,128,.3);
-      color: var(--green);
-      background: rgba(74,222,128,.05);
-    }
-    .card-title {
-      font-family: var(--display); font-style: italic;
-      font-weight: 400; font-size: clamp(20px, 2.5vw, 28px);
-      letter-spacing: -.4px; line-height: 1.15;
-      color: var(--text); margin-bottom: 12px;
-    }
-    .card-desc {
-      font-size: 14px; font-weight: 300;
-      color: var(--text-2); line-height: 1.7;
-      margin-bottom: 20px;
-    }
-    .card-metric {
-      font-family: var(--mono); font-size: 11.5px;
-      color: var(--gold-2); display: flex; align-items: center; gap: 8px;
-    }
-    .card-metric::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
-    .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
-    .stack-tag {
-      font-family: var(--mono); font-size: 10px; letter-spacing: .03em;
-      color: var(--text-2); padding: 3px 8px;
-      background: var(--surface-3); border-radius: 2px;
-    }
-    .card-arrow {
-      position: absolute; bottom: 20px; right: 20px;
-      font-size: 18px; color: var(--text-3);
-      transition: all .25s;
-    }
-    .card:hover .card-arrow { color: var(--gold); transform: translate(3px,-3px); }
-    .feature-detail {
-      background: var(--surface-3); border: 1px solid var(--border);
-      padding: 28px; border-radius: 2px;
-    }
-    .feature-detail-label {
-      font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
-      color: var(--gold); text-transform: uppercase; margin-bottom: 18px;
-    }
-    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .feature-list li {
-      font-size: 13px; font-weight: 300; color: var(--text-2);
-      display: flex; align-items: center; gap: 10px;
-    }
-    .feature-list li::before { content: '✦'; color: var(--gold); font-size: 9px; flex-shrink: 0; }
+    .edu + .edu { margin-top: 24px; }
+    .edu h3 { font: 500 18px/1.4 var(--serif); }
+    .edu p { color: var(--ink-2); font-size: 15px; }
+    .edu time { font: 400 13px/1.5 var(--mono); color: var(--ink-3); }
 
-    /* ── EXPERIENCE ── */
-    .exp-list { position: relative; padding-left: 20px; }
-    .exp-list::before {
-      content: ''; position: absolute;
-      left: 0; top: 12px; bottom: 12px; width: 1px;
-      background: linear-gradient(180deg, var(--gold) 0%, var(--border) 100%);
-    }
-    .exp-item { position: relative; padding: 0 0 52px 44px; }
-    .exp-item:last-child { padding-bottom: 0; }
-    .exp-dot {
-      position: absolute; left: -4.5px; top: 12px;
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px rgba(200,146,42,.25);
-    }
-    .exp-dot.dim { background: var(--text-3); box-shadow: none; }
-    .exp-header {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 20px; flex-wrap: wrap; margin-bottom: 6px;
-    }
-    .exp-role {
-      font-family: var(--display); font-style: italic;
-      font-weight: 400; font-size: 22px; letter-spacing: -.3px;
-      color: var(--text);
-    }
-    .exp-role.dim { font-size: 18px; color: var(--text-2); }
-    .exp-period {
-      font-family: var(--mono); font-size: 11px;
-      color: var(--text-3); letter-spacing: .08em; white-space: nowrap;
-      padding-top: 3px;
-    }
-    .exp-company {
-      font-family: var(--mono); font-size: 11.5px;
-      color: var(--gold); letter-spacing: .1em; text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    .exp-loc { color: var(--text-3); font-size: 10.5px; margin-left: 8px; text-transform: none; letter-spacing: .04em; }
-    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-    .exp-bullets li {
-      font-size: 14px; font-weight: 300; color: var(--text-2);
-      line-height: 1.65; padding-left: 18px; position: relative;
-    }
-    .exp-bullets li::before {
-      content: '•'; position: absolute; left: 0;
-      color: var(--gold); font-size: 13px; top: 0;
-    }
-    .exp-bullets li strong { color: var(--text); font-weight: 500; }
+    /* ── Contact ── */
+    .contact p { color: var(--ink-2); max-width: 36em; }
+    .contact ul { margin-top: 20px; }
+    .contact li { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 6px 0; }
+    .contact li span { color: var(--ink-3); font-size: 14px; }
 
-    /* ── SKILLS ── */
-    .skills-grid {
-      display: grid; grid-template-columns: repeat(2,1fr);
-      gap: 40px;
-    }
-    .skill-group-title {
-      font-family: var(--mono); font-size: 11px; letter-spacing: .15em;
-      text-transform: uppercase; color: var(--gold);
-      padding-bottom: 12px; margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill-tag {
-      font-family: var(--mono); font-size: 11px; letter-spacing: .03em;
-      color: var(--text-2); padding: 6px 12px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 2px; transition: all .2s;
-    }
-    .skill-tag:hover {
-      border-color: rgba(200,146,42,.35);
-      color: var(--gold-2); background: var(--surface-2);
-    }
-
-    /* ── EDUCATION ── */
-    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .edu-card {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 36px; transition: all .25s;
-    }
-    .edu-card:hover { background: var(--surface-2); border-color: rgba(200,146,42,.15); }
-    .edu-degree {
-      font-family: var(--display); font-style: italic;
-      font-weight: 400; font-size: 22px; letter-spacing: -.3px;
-      color: var(--text); margin-bottom: 6px;
-    }
-    .edu-school {
-      font-family: var(--mono); font-size: 11.5px;
-      color: var(--gold); letter-spacing: .08em; text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .edu-year {
-      font-family: var(--mono); font-size: 11px;
-      color: var(--text-3); margin-bottom: 20px;
-    }
-    .edu-notes { display: flex; flex-direction: column; gap: 7px; }
-    .edu-note {
-      font-size: 13px; color: var(--text-2); font-weight: 300;
-      display: flex; align-items: center; gap: 9px;
-    }
-    .edu-note::before { content: '✦'; color: var(--gold); font-size: 9px; flex-shrink: 0; }
-
-    /* ── CONTACT ── */
-    #contact {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-    .contact-inner {
-      display: flex; align-items: center;
-      justify-content: space-between;
-      gap: 60px; flex-wrap: wrap;
-    }
-    .contact-title {
-      font-family: var(--display); font-style: italic;
-      font-weight: 400; font-size: clamp(34px, 5vw, 54px);
-      line-height: 1.1; letter-spacing: -1px;
-      color: var(--text); margin-bottom: 16px;
-    }
-    .contact-sub {
-      font-size: 15.5px; font-weight: 300; color: var(--text-2);
-      line-height: 1.7; max-width: 380px;
-    }
-    .contact-links { display: flex; flex-direction: column; gap: 14px; }
-    .clink {
-      display: flex; align-items: center; gap: 16px;
-      padding: 18px 24px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      text-decoration: none; color: var(--text);
-      transition: all .25s; min-width: 300px;
-    }
-    .clink:hover {
-      border-color: rgba(200,146,42,.28);
-      background: var(--surface-3);
-      transform: translateX(5px);
-    }
-    .clink-icon {
-      width: 36px; height: 36px; flex-shrink: 0;
-      background: var(--gold-dim); border: 1px solid rgba(200,146,42,.2);
-      border-radius: 2px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 13px; color: var(--gold-2);
-    }
-    .clink-label {
-      font-family: var(--mono); font-size: 10px;
-      letter-spacing: .1em; text-transform: uppercase;
-      color: var(--text-3); display: block; margin-bottom: 2px;
-    }
-    .clink-value { font-size: 13.5px; color: var(--text); }
-    .clink-arrow { margin-left: auto; color: var(--text-3); transition: color .25s; font-size: 15px; }
-    .clink:hover .clink-arrow { color: var(--gold); }
-
-    /* ── FOOTER ── */
     footer {
-      padding: 30px 0;
-      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px; color: var(--ink-3);
     }
-    .footer-inner {
-      max-width: var(--max); margin: 0 auto;
-      padding: 0 var(--gutter);
-      display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 12px;
-    }
-    .footer-copy, .footer-note {
-      font-family: var(--mono); font-size: 11px;
-      color: var(--text-3); letter-spacing: .04em;
-    }
-    .footer-note em { color: var(--gold); font-style: normal; }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 960px) {
-      .hero-deco   { display: none; }
-      .metrics-grid { grid-template-columns: repeat(2,1fr); }
-      .about-grid  { grid-template-columns: 1fr; gap: 48px; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .card.wide, .card.featured-layout { grid-column: span 1; grid-template-columns: 1fr; gap: 24px; }
-      .skills-grid { grid-template-columns: 1fr; gap: 32px; }
-      .edu-grid    { grid-template-columns: 1fr; }
-      .contact-inner { flex-direction: column; gap: 40px; }
-      .clink       { min-width: unset; width: 100%; }
+    @media (max-width: 720px) {
+      .intro { padding: 48px 0 44px; }
+      section { grid-template-columns: 1fr; gap: 18px; padding: 40px 0; }
+      section > h2 { padding-top: 0; }
+      .figures { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
+      dl.rows > div { grid-template-columns: 1fr; gap: 2px; }
+      header.top nav { gap: 16px; }
     }
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .hero-name { font-size: 58px; letter-spacing: -1.5px; }
-      .metrics-grid { grid-template-columns: 1fr 1fr; }
-      .metric { padding: 28px 18px; }
+    @media (max-width: 420px) {
+      header.top { padding: 20px 0 12px; }
+      header.top nav { width: 100%; justify-content: space-between; }
+      .intro h1 { font-size: 26px; }
     }
   </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to selected work</a>
+<div class="page">
 
-<!-- ── NAV ── -->
-<nav>
-  <div class="nav-inner">
-    <a href="#hero" class="nav-logo">S<em>.</em></a>
-    <ul class="nav-links">
-      <li><a href="#projects">Work</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
+  <header class="top">
+    <a class="name" href="/">Srinath S</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<!-- ── HERO ── -->
-<section id="hero">
-  <div class="hero-wrap">
-    <p class="hero-eyebrow">4 yrs Product · ~6 yrs overall · B2B SaaS · IIM MBA</p>
-    <h1 class="hero-name">
-      <span class="underline-name">Srinath S</span>
-    </h1>
-    <p class="hero-tagline">
-      Product Manager shipping <strong>B2B enterprise SaaS</strong> and <strong>AI-native products</strong>. Four years taking products from zero to live, from a $2Mn deposit refund platform to a multi-agent analytics copilot in production. Also shipped a live B2B SaaS solo in 4 days using Claude Code.
+  <main>
+  <div class="intro">
+    <h1>Product manager. I tend to own the parts of a product that have to be exactly right: <span>money movement, permissions, master data and the data layer people make decisions from.</span></h1>
+    <p class="lede">
+      4+ years in software product management across a deposit return platform at Recykal,
+      enterprise device management at SOTI and an internal SaaS platform at Cognizant.
+      I work closely with engineering, finance, banking and partner teams, and outside work
+      I build small products end to end to keep my hands on the technology.
     </p>
-    <div class="hero-actions">
-      <a href="#projects" class="btn btn-primary">View Work →</a>
-      <a href="#contact" class="btn btn-outline">Get in Touch</a>
-    </div>
-  </div>
-  <div class="hero-deco" aria-hidden="true">
-    <div class="r1"></div>
-    <div class="r2"></div>
-    <div class="r3"></div>
-  </div>
-</section>
+    <p class="meta">
+      <span>Coimbatore, India</span>
+      <span>Works across EU and US hours</span>
+      <span>MBA, IIM Sambalpur</span>
+    </p>
 
-<!-- ── METRICS ── -->
-<div id="metrics">
-  <div class="wrap">
-    <div class="metrics-grid">
-      <div class="metric">
-        <div class="metric-val">$2Mn</div>
-        <div class="metric-label">Processed through<br>the DRS platform</div>
+    <dl class="figures">
+      <div><dt>$2M</dt><dd>GMV on the QR engine I led, across 5M+ units</dd></div>
+      <div><dt>60%</dt><dd>faster partner settlement after the payout redesign</dd></div>
+      <div><dt>17,000+</dt><dd>enterprise customers on the SOTI features I owned</dd></div>
+      <div><dt>60%</dt><dd>fewer ad-hoc data requests after the GenAI analytics launch</dd></div>
+    </dl>
+  </div>
+
+  <!-- ── Selected work ── -->
+  <section id="work">
+    <h2>Selected work</h2>
+    <div>
+
+      <article class="case">
+        <p class="case-tag">Recykal · Payments</p>
+        <h3>Money movement for a deposit return scheme</h3>
+        <p>
+          Consumers pay a small deposit on packaged goods and get it back when they return
+          the container. Brand owners (PIBOs) fund those deposits and pay participation fees
+          and printing charges; collection partners get paid for what they take in. Every one
+          of those flows had to land in a bank account and match the platform's books. I owned
+          that path from start to finish.
+        </p>
+        <ol class="flow">
+          <li><div><strong>Partner bank</strong>
+            <span>Wrote the requirements for holding PIBO funds, ran discussions with three banks, evaluated them and chose one.</span></div></li>
+          <li><div><strong>UPI payouts</strong>
+            <span>Integrated Cashfree so consumers receive refunds over UPI. Requirements through production.</span></div></li>
+          <li><div><strong>Reconciliation</strong>
+            <span>Designed bank-to-ledger reconciliation so the bank and the platform never disagree about a balance.</span></div></li>
+          <li><div><strong>Weekly settlement</strong>
+            <span>Pull the week's figures from the bank, reconcile, approve, pay out. Settlement time fell 60%.</span></div></li>
+        </ol>
+      </article>
+
+      <article class="case">
+        <p class="case-tag">Recykal · Platform</p>
+        <h3>QR generation engine and printer security</h3>
+        <p>
+          Every container in the scheme carries a unique QR code, and each code is worth a
+          deposit, so a leaked or duplicated code is lost money. I led the QR generation engine,
+          which carried $2M GMV across 5M+ units, and designed a zero-trust layer for the 11
+          industrial printer OEMs that print the codes. That closed off payout leakage at scale.
+        </p>
+      </article>
+
+      <article class="case">
+        <p class="case-tag">Recykal · Data and AI</p>
+        <h3>GenAI analytics that respects who can see what</h3>
+        <p>
+          The data team spent most of its time answering repeat questions. I took a multi-agent
+          analytics layer from problem definition to production: it interprets a plain-English
+          question, writes and runs the SQL, and returns an answer with a chart. The harder part
+          was permissions. I designed column-level access so six user types share one interface
+          without seeing data they shouldn't. Ad-hoc requests fell 60%.
+        </p>
+      </article>
+
+      <article class="case">
+        <p class="case-tag">Recykal, Cognizant · Access control</p>
+        <h3>Permission models for multi-party platforms</h3>
+        <p>
+          At Recykal I owned role-based access for a multi-tenant platform: roles, entitlements
+          and tenant boundaries for internal teams and external partner organisations. At
+          Cognizant I defined upload, download, view and approval rights across business units
+          with conflicting needs, and wrote the engineering specs for role, access and approval rules.
+        </p>
+      </article>
+
+      <article class="case">
+        <p class="case-tag">Recykal · Master data</p>
+        <h3>Moving the SKU catalogue to GS1</h3>
+        <p>
+          Products were entered as free text, which made matching and reporting unreliable.
+          I led the migration to GS1 standards and a governed catalogue across thousands of
+          products, which sped up onboarding and improved data accuracy.
+        </p>
+      </article>
+
+      <article class="case">
+        <p class="case-tag">SOTI · Enterprise security</p>
+        <h3>Application control for large device fleets</h3>
+        <p>
+          SOTI's customers manage thousands of company phones, tablets and scanners. I launched
+          Direct Application Process Control, which cut IT admin overhead by 90% for 17,000+
+          enterprise customers, and designed an automated compliance reporting dashboard that
+          brought report generation down from hours to minutes.
+        </p>
+      </article>
+
+      <article class="case">
+        <p class="case-tag">Cognizant · 0 to 1</p>
+        <h3>Internal content management platform</h3>
+        <p>
+          Three business units had no shared place to store, find or approve content. I led
+          the platform from zero to 500+ monthly active users, cut approval cycles by 50%, and
+          ran discovery workshops that reset the roadmap and lifted engagement 15%.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ── Experience ── -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <div>
+      <div class="role">
+        <div class="role-head"><h3>Recykal</h3><time>Mar 2025 – Feb 2026</time></div>
+        <p class="title">Product Manager · Hyderabad</p>
+        <p class="scope">India's first multi-tenant Deposit Return Scheme platform. Owned payments and settlement, the QR generation engine, access control, GS1 master data and GenAI analytics. Also shipped an internal PRD drafting tool on Claude, MCP and GitHub that cut PRD writing time by about half.</p>
       </div>
-      <div class="metric">
-        <div class="metric-val">5M+</div>
-        <div class="metric-label">Recyclable units<br>tracked nationwide</div>
+      <div class="role">
+        <div class="role-head"><h3>SOTI</h3><time>Jan 2024 – Mar 2025</time></div>
+        <p class="title">Associate Product Manager · Kochi</p>
+        <p class="scope">Security and policy control features on an enterprise device management platform, with roadmaps aligned across three engineering teams in different regions.</p>
       </div>
-      <div class="metric">
-        <div class="metric-val">17K+</div>
-        <div class="metric-label">Enterprise customers<br>on SOTI</div>
+      <div class="role">
+        <div class="role-head"><h3>Cognizant</h3><time>Apr 2022 – Jan 2024</time></div>
+        <p class="title">Senior Business Analyst (Product Manager) · Bengaluru</p>
+        <p class="scope">Led an internal content management platform from 0 to 1 across three business units, including its access model and approval workflows.</p>
       </div>
-      <div class="metric">
-        <div class="metric-val">60%</div>
-        <div class="metric-label">Live data questions offloaded<br>to Multi-Agent RAG analytics copilot</div>
+      <div class="role">
+        <div class="role-head"><h3>Lakshmi Life Sciences</h3><time>Nov 2017 – Jul 2019</time></div>
+        <p class="title">Graduate Engineering Trainee, R&amp;D · Coimbatore</p>
+        <p class="scope">New product development and machine improvements from customer feedback. Reworked grievance resolution, cutting turnaround by 20%.</p>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- ── Projects ── -->
+  <section id="projects">
+    <h2>Personal projects</h2>
+    <div>
+      <p class="projects-note">
+        Things I build on my own time to stay close to the engineering side of product.
+        None of them are commercial.
+      </p>
+
+      <div class="project">
+        <div class="project-head">
+          <h3><a href="https://vouch-xa3m.vercel.app" target="_blank" rel="noopener">Vouch</a></h3>
+          <time>2026</time>
+        </div>
+        <p>
+          An experiment in how much a PM can build with AI tools and no developer. It's a
+          working testimonial-collection app with Google sign-in, a Lemon Squeezy payment
+          integration, transactional email and seven embeddable layouts. Not a business and
+          not earning revenue; the point was to find the limits.
+        </p>
+        <p class="stack">Next.js · Supabase · Vercel · Claude Code</p>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>ClearPath</h3>
+          <time>2026</time>
+        </div>
+        <p>
+          An Android app for people with psoriasis or eczema to track flare-ups and what
+          might be behind them. Passed Google Play closed testing and received production access.
+        </p>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>Dairy Management System</h3>
+          <time>2026</time>
+        </div>
+        <p>
+          Cattle records, breeding, feed expenses and medical care in one system, with a
+          daily summary sent over Telegram.
+        </p>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>IoT Electricity Monitor</h3>
+          <time>2026</time>
+        </div>
+        <p>
+          Hardware and software for tracking household electricity consumption, end to end.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Skills ── -->
+  <section id="skills">
+    <h2>Areas</h2>
+    <dl class="rows">
+      <div><dt>Fintech</dt><dd>UPI payouts, Cashfree integration, banking partner evaluation, bank-to-ledger reconciliation, settlement and payout operations, fund flow design, leakage controls</dd></div>
+      <div><dt>Platform</dt><dd>Role-based access and entitlements, data scoping, GS1 master data, multi-tenant SaaS, API and enterprise integrations, enterprise security</dd></div>
+      <div><dt>Data and AI</dt><dd>LLMs and RAG, agentic workflows, NL2SQL, evals, AI-assisted development</dd></div>
+      <div><dt>Practice</dt><dd>Discovery, PRDs, RICE, OKRs, roadmaps, Agile product ownership, working with finance, banking and partner teams</dd></div>
+      <div><dt>Tools</dt><dd>Jira, Confluence, Figma, Power BI, Next.js, Supabase</dd></div>
+    </dl>
+  </section>
+
+  <!-- ── Education ── -->
+  <section id="education">
+    <h2>Education</h2>
+    <div>
+      <div class="edu">
+        <h3>MBA, Strategy and Marketing</h3>
+        <p>Indian Institute of Management Sambalpur · Director's Scholarship · Founded the Product Management Club</p>
+        <time>2020 – 2022</time>
+      </div>
+      <div class="edu">
+        <h3>BE, Mechanical Engineering</h3>
+        <p>Anna University</p>
+        <time>2013 – 2017</time>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <div>
+      <p>Open to full-time product roles in fintech and platform teams.</p>
+      <ul>
+        <li><span>Email</span><a href="mailto:srinath2096@gmail.com">srinath2096@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/srinaths1996" target="_blank" rel="noopener">linkedin.com/in/srinaths1996</a></li>
+      </ul>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>Srinath S · 2026</footer>
+
 </div>
-
-<!-- ── ABOUT ── -->
-<section id="about">
-  <div class="wrap">
-    <p class="sec-label">01 / About</p>
-    <div class="about-grid">
-      <div class="about-text">
-        <h2 class="sec-title">The PM<br>who ships.</h2>
-        <p>
-          Product Manager with <strong>4 years in product</strong> and close
-          to <strong>6 years in the industry</strong>, all product roles in
-          <strong>B2B enterprise SaaS</strong>. Track record of 0-to-1 launches and AI-native product
-          development across sustainability tech, device management, and
-          content platforms.
-        </p>
-        <p>
-          At Recykal, I led the Core Transaction Engine for India's first
-          multi-tenant Deposit Refund Scheme, processing <strong>$2Mn in
-          GMV</strong> across 5M+ units. I also shipped a Multi-Agent GenAI
-          Analytics Module (<strong>RAG + Agentic AI, NL2SQL</strong>) that
-          cut ad-hoc data requests by 60%, and an AI-assisted PRD tool
-          (Claude + MCP + GitHub) that halved spec writing time.
-        </p>
-        <p>
-          On the side, I built <strong>Vouch</strong>, a live B2B SaaS with
-          payments, auth, and transactional email. Every line of code mine,
-          shipped in 4 days using <strong>Claude Code</strong>. MBA from
-          IIM Sambalpur on a Director's Scholarship, mechanical engineering
-          before that.
-        </p>
-      </div>
-      <div>
-        <p class="bring-label">What I bring</p>
-        <ul class="bring-list">
-          <li>
-            <strong>AI-native product experience</strong>
-            Shipped multi-agent GenAI analytics (RAG + Agentic AI, NL2SQL) and AI-assisted PRD tooling (Claude + MCP + GitHub) in production.
-          </li>
-          <li>
-            <strong>0-to-1 track record</strong>
-            Led India's first multi-tenant DRS platform and a 0-to-500+ daily user SaaS at Cognizant. Shipped Vouch solo in 4 days.
-          </li>
-          <li>
-            <strong>Enterprise scale</strong>
-            Products running across 17,000+ enterprise customers at SOTI. Comfortable with security, compliance, and integration work at scale.
-          </li>
-          <li>
-            <strong>I code when it helps</strong>
-            Next.js, Supabase, REST APIs. Vouch is live proof I can ship without waiting on engineering.
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ── PROJECTS ── -->
-<section id="projects">
-  <div class="wrap">
-    <p class="sec-label">02 / Featured Work</p>
-    <h2 class="sec-title">Products I've shipped.</h2>
-
-    <div class="projects-grid">
-
-      <!-- Vouch, featured full-width -->
-      <a href="https://vouch-xa3m.vercel.app" target="_blank" rel="noopener"
-         class="card wide featured-layout">
-        <div>
-          <div class="card-tags">
-            <span class="tag live">Live Product</span>
-            <span class="tag">Personal Side Project</span>
-            <span class="tag">B2B SaaS</span>
-          </div>
-          <h3 class="card-title">Vouch</h3>
-          <p class="card-desc">
-            A personal side project. B2B SaaS for collecting and displaying
-            customer testimonials, with all the code written by me. Payments,
-            Google login, transactional email, and 7 embeddable widget layouts.
-            Shipped from idea to live production in 4 days using Claude Code.
-          </p>
-          <p class="card-metric">Personal project · All code written solo · Live in production</p>
-          <div class="stack">
-            <span class="stack-tag">Next.js</span>
-            <span class="stack-tag">Supabase</span>
-            <span class="stack-tag">Vercel</span>
-            <span class="stack-tag">Upstash Redis</span>
-            <span class="stack-tag">Lemon Squeezy</span>
-            <span class="stack-tag">Claude Code</span>
-          </div>
-        </div>
-        <div class="feature-detail">
-          <p class="feature-detail-label">Key Capabilities</p>
-          <ul class="feature-list">
-            <li>Google OAuth authentication</li>
-            <li>Lemon Squeezy payment integration</li>
-            <li>Transactional email via Resend</li>
-            <li>7 embeddable display layouts</li>
-            <li>Multi-tenant B2B architecture</li>
-          </ul>
-        </div>
-        <span class="card-arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <!-- DRS Engine -->
-      <div class="card">
-        <div class="card-tags">
-          <span class="tag">Sustainability</span>
-          <span class="tag">B2B SaaS</span>
-        </div>
-        <h3 class="card-title">Deposit Refund Platform</h3>
-        <p class="card-desc">
-          Think of it like bottle deposit schemes in Germany or certain US
-          states. You pay a small deposit when buying packaged goods and get
-          it back when you return the bottle. India introduced this
-          legislation and had no digital platform to run it. I led the
-          Core Transaction Engine for this product, taking it from scratch
-          to live with 11 hardware vendor integrations and instant CashFree
-          payouts for 4,000+ collection points.
-        </p>
-        <p class="card-metric">$2Mn processed · 5M+ units · 4,000+ collection points</p>
-        <div class="stack">
-          <span class="stack-tag">Payments</span>
-          <span class="stack-tag">Hardware Integrations</span>
-          <span class="stack-tag">B2B Platform</span>
-        </div>
-      </div>
-
-      <!-- GenAI Module -->
-      <div class="card">
-        <div class="card-tags">
-          <span class="tag">GenAI</span>
-          <span class="tag">Data Platform</span>
-        </div>
-        <h3 class="card-title">Multi-Agent Analytics Copilot</h3>
-        <p class="card-desc">
-          The data team was spending most of their day answering the same
-          business questions over and over. I shipped a copilot where a team
-          of specialised agents work together, one interprets the question,
-          one retrieves context, one writes and runs the SQL, one picks the
-          right chart. Anyone can now ask a question in plain English and get
-          back a written answer alongside a live data visualisation. I also
-          owned the evaluation framework, defining accuracy benchmarks and
-          running structured evals on every agent's output before release.
-          Ad-hoc data requests dropped by 60%.
-        </p>
-        <p class="card-metric">60% reduction in ad-hoc data requests</p>
-        <div class="stack">
-          <span class="stack-tag">Multi-Agent Systems</span>
-          <span class="stack-tag">Retrieval-Augmented Generation</span>
-          <span class="stack-tag">Natural Language to SQL</span>
-          <span class="stack-tag">LLMs</span>
-          <span class="stack-tag">Product Evals</span>
-          <span class="stack-tag">Data Visualisation</span>
-        </div>
-      </div>
-
-      <!-- SOTI -->
-      <div class="card">
-        <div class="card-tags">
-          <span class="tag">Enterprise MDM</span>
-          <span class="tag">B2B SaaS</span>
-        </div>
-        <h3 class="card-title">Enterprise Device Management</h3>
-        <p class="card-desc">
-          Large companies hand out thousands of phones, tablets, and
-          handheld scanners to their staff. IT teams were spending hours
-          installing and updating apps on each device, one by one. I shipped
-          a feature inside <strong>MobiControl</strong>, SOTI's enterprise
-          device management product, that lets an admin push an app to the
-          entire fleet in a single click. Across 17,000+ enterprise customers,
-          the manual work dropped by 90%.
-        </p>
-        <p class="card-metric">90% less admin time · 17,000+ enterprise customers</p>
-        <div class="stack">
-          <span class="stack-tag">MDM</span>
-          <span class="stack-tag">Enterprise</span>
-          <span class="stack-tag">IoT</span>
-        </div>
-      </div>
-
-      <!-- Cognizant CMS -->
-      <div class="card">
-        <div class="card-tags">
-          <span class="tag">Content Platform</span>
-          <span class="tag">B2B SaaS</span>
-        </div>
-        <h3 class="card-title">Content Management Platform</h3>
-        <p class="card-desc">
-          Teams across 3 business units had no central place to store, find,
-          or approve files. I led this product from zero to live. A platform
-          for file organisation, version control, and approval workflows,
-          used daily by 500+ people. Content approval cycles dropped by 50%.
-        </p>
-        <p class="card-metric">500+ daily users · 50% faster approvals · 0 to 1</p>
-        <div class="stack">
-          <span class="stack-tag">Content Management</span>
-          <span class="stack-tag">Workflow Automation</span>
-          <span class="stack-tag">Enterprise</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ── EXPERIENCE ── -->
-<section id="experience">
-  <div class="wrap">
-    <p class="sec-label">03 / Experience</p>
-    <h2 class="sec-title">Where I've built.</h2>
-
-    <div class="exp-list">
-
-      <div class="exp-item">
-        <div class="exp-dot"></div>
-        <div class="exp-header">
-          <div>
-            <h3 class="exp-role">Product Manager</h3>
-            <p class="exp-company">Rapidue Technologies (Recykal)<span class="exp-loc">· Hyderabad</span></p>
-          </div>
-          <span class="exp-period">Mar 2025 – Feb 2026</span>
-        </div>
-        <ul class="exp-bullets">
-          <li>Led India's first platform for managing bottle deposit refunds, processing <strong>$2Mn in transactions</strong> and tracking 5M+ units nationwide</li>
-          <li>Shipped an AI tool that lets anyone on the team query live data in plain English, cutting data team requests by <strong>60%</strong></li>
-          <li>Shipped an internal tool that helped PMs write product specs <strong>50% faster</strong> using AI-assisted drafting</li>
-          <li>Defined the security framework for connecting 11 hardware vendors to the platform, covering fraud prevention and data integrity</li>
-          <li>Owned the payments integration with CashFree, cutting payout settlement time by <strong>60%</strong> for 4,000+ collection points</li>
-        </ul>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-dot"></div>
-        <div class="exp-header">
-          <div>
-            <h3 class="exp-role">Associate Product Manager</h3>
-            <p class="exp-company">SOTI India<span class="exp-loc">· Kochi</span></p>
-          </div>
-          <span class="exp-period">Jan 2024 – Mar 2025</span>
-        </div>
-        <ul class="exp-bullets">
-          <li>Shipped app governance on <strong>MobiControl</strong>, SOTI's enterprise MDM suite, cutting IT admin time by <strong>90%</strong> across 17,000+ enterprise customers</li>
-          <li>Launched a compliance dashboard that turned hours of manual reporting into seconds, <strong>95% faster</strong></li>
-          <li>Worked across <strong>3 engineering teams</strong> in different time zones to ship device security and policy features on schedule</li>
-        </ul>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-dot"></div>
-        <div class="exp-header">
-          <div>
-            <h3 class="exp-role">Senior Business Analyst</h3>
-            <p class="exp-company">Cognizant Technology Solutions<span class="exp-loc">· Bengaluru</span></p>
-          </div>
-          <span class="exp-period">Apr 2022 – Jan 2024</span>
-        </div>
-        <ul class="exp-bullets">
-          <li>Led a content management platform from scratch to <strong>500+ daily users</strong> across 3 business units, covering file organisation, versioning, and approvals</li>
-          <li>Ran user interviews that surfaced workflow gaps nobody had documented; fixes led to a <strong>15% jump in engagement</strong></li>
-          <li>Redesigned the content approval workflow and cut the average cycle time by <strong>50%</strong></li>
-        </ul>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-dot dim"></div>
-        <div class="exp-header">
-          <div>
-            <h3 class="exp-role dim">Graduate Engineering Trainee (R&D)</h3>
-            <p class="exp-company">Lakshmi Life Sciences<span class="exp-loc">· Coimbatore</span></p>
-          </div>
-          <span class="exp-period">Nov 2017 – Jul 2019</span>
-        </div>
-        <ul class="exp-bullets">
-          <li>Spent <strong>2 years in CNC machine R&D</strong> at an industrial manufacturer before moving into product</li>
-          <li>Where the habit of asking "how does this actually work" started, now applied to software every day</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ── SKILLS ── -->
-<section id="skills">
-  <div class="wrap">
-    <p class="sec-label">04 / Skills</p>
-    <h2 class="sec-title">Tools of the trade.</h2>
-
-    <div class="skills-grid">
-      <div>
-        <p class="skill-group-title">AI & Generative AI</p>
-        <div class="skill-tags">
-          <span class="skill-tag">LLMs</span>
-          <span class="skill-tag">RAG</span>
-          <span class="skill-tag">Agentic AI</span>
-          <span class="skill-tag">NL2SQL</span>
-          <span class="skill-tag">Multi-Agent Systems</span>
-          <span class="skill-tag">Prompt Engineering</span>
-          <span class="skill-tag">Claude Code</span>
-          <span class="skill-tag">MCP</span>
-        </div>
-      </div>
-      <div>
-        <p class="skill-group-title">Product Management</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Product Strategy</span>
-          <span class="skill-tag">Roadmap Planning</span>
-          <span class="skill-tag">PRD / Spec Writing</span>
-          <span class="skill-tag">User Research</span>
-          <span class="skill-tag">GTM</span>
-          <span class="skill-tag">Agile / Scrum</span>
-          <span class="skill-tag">Stakeholder Management</span>
-          <span class="skill-tag">Data-Driven Decisions</span>
-          <span class="skill-tag">CSPO</span>
-        </div>
-      </div>
-      <div>
-        <p class="skill-group-title">Technical Stack</p>
-        <div class="skill-tags">
-          <span class="skill-tag">Next.js</span>
-          <span class="skill-tag">Supabase</span>
-          <span class="skill-tag">Vercel</span>
-          <span class="skill-tag">GitHub</span>
-          <span class="skill-tag">Power BI</span>
-          <span class="skill-tag">Figma</span>
-          <span class="skill-tag">Jira</span>
-          <span class="skill-tag">REST APIs</span>
-        </div>
-      </div>
-      <div>
-        <p class="skill-group-title">Domain Expertise</p>
-        <div class="skill-tags">
-          <span class="skill-tag">B2B SaaS</span>
-          <span class="skill-tag">Payments</span>
-          <span class="skill-tag">Supply Chain</span>
-          <span class="skill-tag">Sustainability</span>
-          <span class="skill-tag">MDM / IoT</span>
-          <span class="skill-tag">Enterprise SaaS</span>
-          <span class="skill-tag">Anti-Fraud</span>
-          <span class="skill-tag">Data Platforms</span>
-          <span class="skill-tag">API Integrations</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ── EDUCATION ── -->
-<section id="education">
-  <div class="wrap">
-    <p class="sec-label">05 / Education</p>
-    <h2 class="sec-title">How I got here.</h2>
-
-    <div class="edu-grid">
-      <div class="edu-card">
-        <h3 class="edu-degree">MBA, Strategy & Marketing</h3>
-        <p class="edu-school">Indian Institute of Management, Sambalpur</p>
-        <p class="edu-year">2020 – 2022</p>
-        <div class="edu-notes">
-          <span class="edu-note">Director's Scholarship for Academic Excellence</span>
-          <span class="edu-note">Founder, Product Management Club</span>
-        </div>
-      </div>
-      <div class="edu-card">
-        <h3 class="edu-degree">BE, Mechanical Engineering</h3>
-        <p class="edu-school">Anna University</p>
-        <p class="edu-year">2013 – 2017</p>
-        <div class="edu-notes">
-          <span class="edu-note">First-principles grounding in mechanics, materials, and manufacturing</span>
-          <span class="edu-note">Set the foundation for thinking in systems and constraints</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── CONTACT ── -->
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-inner">
-      <div>
-        <p class="sec-label">06 / Contact</p>
-        <h2 class="contact-title">Let's make<br>something great.</h2>
-        <p class="contact-sub">
-          Looking for PM roles, ideally remote or somewhere in South India.
-          Open to international roles too, if visa sponsorship is on the table.
-          If something looks like a fit, just reach out.
-        </p>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:srinath2096@gmail.com" class="clink">
-          <div class="clink-icon">✉</div>
-          <div>
-            <span class="clink-label">Email</span>
-            <span class="clink-value">srinath2096@gmail.com</span>
-          </div>
-          <span class="clink-arrow">→</span>
-        </a>
-        <a href="https://www.linkedin.com/in/srinaths1996" target="_blank" rel="noopener" class="clink">
-          <div class="clink-icon">in</div>
-          <div>
-            <span class="clink-label">LinkedIn</span>
-            <span class="clink-value">linkedin.com/in/srinaths1996</span>
-          </div>
-          <span class="clink-arrow">→</span>
-        </a>
-        <a href="https://vouch-xa3m.vercel.app" target="_blank" rel="noopener" class="clink">
-          <div class="clink-icon">↗</div>
-          <div>
-            <span class="clink-label">Live Product</span>
-            <span class="clink-value">vouch-xa3m.vercel.app</span>
-          </div>
-          <span class="clink-arrow">→</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── FOOTER ── -->
-<footer>
-  <div class="footer-inner">
-    <span class="footer-copy">© 2026 Srinath S. All rights reserved.</span>
-  </div>
-</footer>
-
 </body>
 </html>
